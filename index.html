@@ -127,6 +127,16 @@ span.ic{color:var(--dim)}.nil{padding:20px 16px;color:var(--dim);text-align:cent
 .gs3{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:8px 0;min-height:62px;align-items:center}.gs3 small{display:block;font-size:14px;white-space:nowrap}.gs3>div:last-child{text-align:right;flex:none}.gs3 .up{color:var(--ok);font-size:17px}.gs3 span{color:var(--dim);font-size:14px}
 .gl{display:flex;align-items:center;gap:8px;height:44px;border-top:1px dashed var(--line);font-size:14px;white-space:nowrap}.gl span{margin-left:auto;color:var(--dim)}.gl small{font-size:14px}
 #tips{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:4px;display:grid;gap:16px}#tips h3{font-size:16px;margin-bottom:4px}#tips ul{margin:0;padding:0;list-style:none}#tips li{padding:5px 0;font-size:16px;line-height:1.6;color:#d9dae0}#tips li>b{color:var(--ink)}#tips li>b.up{color:var(--ok)}#tips .up{color:var(--ok)}#grow #gmore summary{font-size:14px;color:var(--dim);font-weight:600}#grow #gmore summary::after{transform:rotate(45deg) translate(-2px,-2px)}#grow #gmore[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}#tips{gap:10px;padding:14px 20px}#tips li{padding:2px 0}
+/* 골드 캐릭터 지정 */
+#gb{display:inline-flex;align-items:center;gap:8px}#gb .coin,#gd .coin{background:var(--gold);border-color:var(--gold);color:#2a1700}
+#gd{width:min(560px,calc(100vw - 32px))}#gd form{gap:12px}#gd p{line-height:1.5;font-size:14px}
+.g-top,.g-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.g-top button{font-size:14px;font-weight:600}.g-sum{font-weight:700}
+#gd-l{max-height:46vh;overflow:auto;border-block:1px solid var(--line)}
+#gd-l i{font-style:normal}#gd-l .gv i,#gd-s i{color:#6d7078;margin:0 4px;font-weight:500}#gd-l label{display:grid;grid-template-columns:20px 48px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:6px 8px 6px 2px;border-top:1px dashed var(--line);cursor:pointer}#gd-l label:first-child{border-top:0}
+#gd-l .gn{min-width:0}#gd-l .gn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gd-l .gn small{color:var(--cp)}
+#gd-l .gv{text-align:right;font-weight:700;white-space:nowrap}#gd-l .gv small{display:block;font-weight:500}
+#gd-l label:has(:disabled){cursor:not-allowed}#gd-l input:disabled{opacity:.35}
+@media(max-width:480px){#gd{padding:18px 14px}#gd-l label{gap:8px;font-size:14px}}
 </style>
 </head><body>
 <header>
@@ -141,7 +151,7 @@ span.ic{color:var(--dim)}.nil{padding:20px 16px;color:var(--dim);text-align:cent
 <select id="fs" aria-label="서버 필터" hidden></select>
 <select id="so" aria-label="정렬"><option value="cp">전투력 높은순</option><option value="low">전투력 낮은순</option><option value="name">이름순</option></select>
 <label class="ck"><input type="checkbox" id="left">남은 숙제만</label></div>
-<div class="grp"><button class="main" id="imp">원정대 불러오기</button><button id="ref" hidden>캐릭터 업데이트</button><button id="add">직접 추가</button></div></div>
+<div class="grp"><button id="gb" hidden><span class="coin" aria-hidden="true">G</span>골드 캐릭터 지정</button><button class="main" id="imp">원정대 불러오기</button><button id="ref" hidden>캐릭터 업데이트</button><button id="add">직접 추가</button></div></div>
 <small id="state" role="status">불러오는 중</small>
 <div id="list"></div>
 </main>
@@ -155,6 +165,14 @@ span.ic{color:var(--dim)}.nil{padding:20px 16px;color:var(--dim);text-align:cent
 <div id="fbox" hidden><div id="fprev"></div><div class="fs"><label for="fz">확대<input type="range" id="fz" min="100" max="900" step="10"></label><label for="fy">위아래<input type="range" id="fy" min="0" max="70" step="0.5"></label><label for="fx">좌우<input type="range" id="fx" min="0" max="100" step="0.5"></label><button type="button" id="freset">기본 위치</button></div><label class="ck" for="fall"><input type="checkbox" id="fall">같은 체형(요즈/그 외) 캐릭터에 모두 적용</label></div>
 <p class="err" id="err" role="alert"></p>
 <div class="btns"><button class="main" type="submit">저장</button><button type="button" id="cancel">취소</button><button type="button" id="del">삭제</button></div>
+</form></dialog>
+<dialog id="gd" aria-labelledby="gd-t"><form id="gform">
+<h2 id="gd-t">골드 캐릭터 지정</h2>
+<p class="dim">거래 가능 골드까지 받을 캐릭터를 6개까지 골라요. 나머지도 숙제는 똑같이 설정할 수 있고, 골드는 모두 귀속으로 받아요.</p>
+<div class="g-top"><b id="gd-n" role="status"></b><button type="button" id="gd-best">거래 가능 골드 많은 순으로 고르기</button></div>
+<div id="gd-l"></div>
+<div class="g-sum"><span>원정대 주간 골드</span><span id="gd-s"></span></div>
+<div class="btns"><button class="main" type="submit">저장</button><button type="button" id="gd-c">취소</button></div>
 </form></dialog>
 <div id="menu" popover role="menu"><button role="menuitem" id="m-ed">숙제 편집</button><button role="menuitem" id="m-set">캐릭터 설정</button></div>
 <dialog id="ed" aria-labelledby="ed-t"><div class="e-top"><h2 id="ed-t">숙제 편집</h2><button class="ic" id="ed-x" aria-label="닫기"><svg width="16" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
@@ -321,7 +339,7 @@ function draw(){
  const ms=Math.max(0,resetAt()-Date.now());
  $('reset').textContent=`초기화까지 ${Math.floor(ms/D)}일 ${Math.floor(ms%D/H)}시간`;
  $('sum').innerHTML=[['거래 가능 골드','gold',t.got-t.gotB,t.g-t.b],['귀속 골드','bound',t.gotB,t.b],['완료한 레이드','left',t.dn,t.l]].map(([a,c,x,y])=>`<div class="st" style="--c:var(--${c})"><small>${a}</small><div><span><b>${n(x)}</b> <small>/ ${n(y)}</small></span><em style="font-style:normal">${y?Math.round(x/y*100):0}%</em></div><span class="bar"><i style="width:${y?x/y*100:0}%"></i></span></div>`).join('');
- $('now').hidden=!t.l;$('now').open=view.open;$('vg').checked=view.gold;$('vw').checked=view.who;$('so').value=view.sort;board(all,ks);growBoard(all);
+ $('gb').hidden=!all.length;$('now').hidden=!t.l;$('now').open=view.open;$('vg').checked=view.gold;$('vw').checked=view.who;$('so').value=view.sort;board(all,ks);growBoard(all);
  const sv=[...new Set(all.map(c=>c.srv).filter(Boolean))].sort(),cur=view.fs||'';$('fs').hidden=sv.length<2;
  $('fs').innerHTML='<option value="">서버 전체</option>'+sv.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
  const fr=$('fr').value,fd=$('fd').value,fs=$('fs').value,html=all.map(c=>{
@@ -430,6 +448,33 @@ $('so').onchange=()=>{view.sort=$('so').value;keepView();draw()};
 // 필터도 새로고침 뒤에 그대로 유지
 $('left').checked=!!view.left;$('fr').value=view.fr||'';$('fd').value=view.fd||'';
 for(const i of ['left','fr','fd','fs'])$(i).onchange=()=>{view[i]=i==='left'?$(i).checked:$(i).value;keepView();draw()};
+// 골드 캐릭터 지정: 저장을 눌러야 반영
+let gsel=new Set();
+const gmoney=(c,on)=>{const k=calc({...c,gold:on});return{t:k.g-k.b,b:k.b}};
+const glist=()=>Object.values(chars).sort((a,b)=>b.cp-a.cp||String(a.name).localeCompare(b.name));
+function gdraw(){
+ let t=0,b=0;const full6=gsel.size>=6;
+ for(const c of glist()){
+  const on=gsel.has(c.id),m=gmoney(c,on),i=$('gc-'+c.id);t+=m.t;b+=m.b;if(!i)continue;
+  i.checked=on;i.disabled=full6&&!on;
+  $('gm-'+c.id).innerHTML=(m.t||m.b?two(m.t,m.b):'<span class="dim">갈 수 있는 레이드 없음</span>')+`<small>${!on?'귀속만':m.t?'거래 가능 포함':'지정해도 모두 귀속'}</small>`;
+ }
+ $('gd-n').textContent=gsel.size>6?`${gsel.size}/6 지정, ${gsel.size-6}개를 꺼 주세요`:`${gsel.size}/6 지정${full6?', 바꾸려면 하나를 꺼 주세요':''}`;
+ $('gd-s').innerHTML=two(t,b)||'0';$('gform').querySelector('.main').disabled=gsel.size>6;
+}
+$('gb').onclick=()=>{
+ if(!store)return;gsel=new Set(glist().filter(c=>c.gold).map(c=>c.id));
+ $('gd-l').innerHTML=glist().map(c=>`<label for="gc-${esc(c.id)}"><input type="checkbox" id="gc-${esc(c.id)}" data-g="${esc(c.id)}">${face(c)}<span class="gn"><b>${esc(c.name)}</b><small>${n(c.cp)}</small></span><span class="gv" id="gm-${esc(c.id)}"></span></label>`).join('');
+ gdraw();$('gd').showModal();$('gd-l').scrollTop=0;
+};
+$('gd-l').onchange=e=>{const id=e.target.dataset.g;if(!id)return;if(e.target.checked)gsel.add(id);else gsel.delete(id);gdraw()};
+$('gd-best').onclick=()=>{gsel=new Set(glist().map(c=>({c,t:gmoney(c,true).t})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t).slice(0,6).map(x=>x.c.id));gdraw()};
+$('gd-c').onclick=()=>$('gd').close();
+$('gform').onsubmit=e=>{
+ e.preventDefault();if(gsel.size>6)return;$('gd').close();
+ const ch=Object.values(chars).filter(c=>!!c.gold!==gsel.has(c.id));for(const c of ch)chars[c.id]={...c,gold:gsel.has(c.id)};
+ if(ch.length){draw();for(const c of ch)store.put(chars[c.id])}
+};
 const golds=()=>Object.values(chars).filter(c=>c.gold&&c.id!==edit).length;
 function open(c,v){
  if(!store)return;edit=c?.id||null;armed=false;v=v||(c?[c.name,c.cls,c.cp,c.gold]:['','','',golds()<6]);
