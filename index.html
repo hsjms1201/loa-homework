@@ -137,6 +137,39 @@ span.ic{color:var(--dim)}.nil{padding:20px 16px;color:var(--dim);text-align:cent
 #gd-l .gv{text-align:right;font-weight:700;white-space:nowrap}#gd-l .gv small{display:block;font-weight:500}
 #gd-l label:has(:disabled){cursor:not-allowed}#gd-l input:disabled{opacity:.35}
 @media(max-width:480px){#gd{padding:18px 14px}#gd-l label{gap:8px;font-size:14px}}
+/* 촘촘한 크기 (RLoA 기준) */
+body{font-size:13px}header,main,footer{max-width:1600px;padding:12px max(1.5vw,12px)}header{padding-block:18px 0}
+h1{font-size:20px;padding-left:10px;border-left-width:3px}h2{font-size:15px}h3{font-size:13px}small,.dim{font-size:12px}
+.top{gap:10px 32px}.sum{gap:10px 16px;max-width:720px;flex-basis:480px}.st b{font-size:16px}.bar{height:3px;margin-top:3px}
+button,select,input[type=text],input[type=number],input[type=password]{min-height:34px;padding:4px 12px;border-radius:8px}
+.tools button,.tools select,.tools label{min-height:32px;font-size:13px;border-radius:16px;padding:0 12px}.tools{margin:4px 0 8px;gap:8px 16px}.tools .grp{gap:6px}
+input[type=checkbox]{width:16px;height:16px}label.ck{min-height:32px;gap:8px}#state{margin:-2px 0 8px}#state button{min-height:26px;font-size:12px}
+.coin{width:18px;height:18px;font-size:10px}#gb{gap:6px}.empty{padding:40px 20px}
+#now summary,#grow summary{font-size:15px;min-height:34px}#grow #gmore summary{font-size:13px;min-height:30px}
+.sw{gap:12px}.sw label{font-size:12px;gap:6px}.sw input{width:28px;height:16px}.sw input::after{width:10px;height:10px}.sw input:checked::after{left:15px}
+#board,#gboard{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:6px;margin-bottom:4px}#gboard{margin-top:6px}
+#board section{padding:10px 12px;gap:6px;border-radius:12px}#board p{font-size:14px}.chips,.ppl{gap:4px}.chips span{font-size:12px;padding:1px 7px}.ppl{padding-top:7px}.ppl span{font-size:12px;padding:1px 8px}
+#tips{padding:10px 14px;gap:6px;border-radius:12px;margin-top:0}#tips h3{font-size:13px;margin-bottom:0}#tips li{font-size:13.5px;line-height:1.55;padding:1px 0}#grow>small,#gmore>small{margin-top:4px}
+#gboard section{padding:9px 12px 3px;border-radius:12px}#gboard h3{padding-bottom:5px}#gboard h3 small,.gs3 small,.gs3 span{font-size:12px}.gs3{min-height:46px;padding:4px 0}.gs3 .up{font-size:14px}
+#list{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:6px}.card{border-radius:14px}
+.who{grid-template-columns:36px minmax(0,1fr) 26px 28px;grid-template-rows:20px 18px;gap:0 8px;padding:10px 8px 10px 14px}.av,.who .av{width:36px;height:36px;font-size:13px;border-width:1px}
+.who h2{font-size:14px}.who h2 svg{width:13px;height:11px}.who p{font-size:12px;line-height:18px}.who p b{font-size:13px}.who .ic{width:26px;height:26px;min-height:26px}
+.rs,.rest{padding-inline:14px}.raid,.who+.raid{height:60px;min-height:60px}.rb{grid-template-columns:70px minmax(0,1fr);grid-template-rows:21px 21px}.raid h3{font-size:14px}.mode{font-size:12px;gap:4px}.mode svg{width:17px;height:12px}
+.raid .g b,.tot b{font-size:14px}.gs{gap:5px}.gate{width:30px;height:30px;min-height:30px;font-size:13px}.gate svg,.rest>.gate svg{width:16px}
+.tot{height:36px;min-height:36px}.tot span{font-size:12px}.gl{height:34px;font-size:12.5px;gap:6px}.gl small{font-size:12px}
+.rest>button{font-size:12.5px;min-height:34px}.want{font-size:12px;min-height:26px}.tg{min-height:32px;gap:8px}.box{width:18px;height:18px;border-radius:5px}.box svg{width:12px}form.tf{padding:4px 0}.tf input[type=text],.tf select,.tf button{min-height:32px;font-size:13px}.tf .ck{font-size:12px;min-height:30px}.tf input[type=checkbox]{width:16px;height:16px}
+#menu{padding:4px}#menu button{width:128px}dialog{padding:18px;border-radius:14px}form{gap:10px}
+#ed{width:min(980px,calc(100vw - 24px));height:min(760px,calc(100dvh - 24px))}.e-top{padding:6px 8px 6px 16px}.e-top h2{font-size:15px}#ed-x{width:34px;height:34px}.e-body{grid-template-columns:200px minmax(0,1fr) 200px}.e-body>*{padding:10px}
+#e-who button{font-size:13px;padding:4px 8px}#e-who b{font-size:12px}.av.sm{width:26px;height:26px;font-size:11px}.e-hd{margin-bottom:8px}.e-raid{margin-bottom:8px;border-radius:12px}.e-raid header{padding:0 12px}.e-raid header h3{font-size:14px}#ed .ck{font-size:13px}
+.tag{font-size:12px;line-height:18px;padding:1px 6px}.e-md{padding:4px 12px}.e-md>.tag{margin-top:7px}.e-op{grid-template-columns:54px minmax(0,1fr) auto;padding:2px 6px 2px 8px}.e-op b{font-size:14px}.e-op small{font-size:12.5px}.e-dot{font-size:12px;padding:1px 9px}
+.e-gold{padding:4px 12px}.e-gold>div>span:first-child,.e-sum label{font-size:13px}.e-sum{padding-top:5px}.e-sum input{min-height:32px;width:100px}.e-sum .t,.e-sum .b{font-size:15px}#e-side{gap:2px}#e-side>button{font-size:13px;min-height:34px;margin-top:4px}#e-side .e-auto{margin-top:8px}
+#gd{width:min(480px,calc(100vw - 24px))}#gd p{font-size:13px}#gd form{gap:8px}.g-top button{font-size:13px}#gd-l{max-height:56vh}#gd-l label{grid-template-columns:16px 36px minmax(0,1fr) auto;min-height:48px;padding-block:4px;gap:10px}
+form .fs label{font-size:13px}.fs button{min-height:28px;font-size:12px}
+@media(max-width:860px){.e-body{grid-template-columns:minmax(0,1fr)}#e-who{min-height:54px}}
+@media(max-width:560px){.st b{font-size:15px}}
+#reset{display:block;margin:2px 0 0!important;padding-left:13px!important}#e-who button>span:not(.av){text-align:left}#e-side .ic{width:26px;height:26px;min-height:26px}.e-li{min-height:32px}
+/* 손가락으로 누르는 화면은 버튼만 넉넉하게 */
+@media(pointer:coarse){button,select,input[type=text],input[type=number],input[type=password],.tools button,.tools select,.tools label,.rest>button,.tg{min-height:40px}input[type=text],input[type=number],input[type=password],select{font-size:16px}label.ck{min-height:40px}.gate{width:38px;height:38px;min-height:38px}.who{grid-template-columns:36px minmax(0,1fr) 30px 40px}.who button.ic{width:40px;height:40px;min-height:40px;grid-row:1/3}#ed-x{width:44px;height:44px}}
 </style>
 </head><body>
 <header>
